@@ -1,0 +1,225 @@
+{
+  "status": "PASS",
+  "runtime": "WorkSwarm 0.2.6",
+  "changed_case": "AlphaForge Table 2 factor #36, self-reproduction on generated prices",
+  "config": {
+    "mode": "synthetic",
+    "data": "examples/reuse_synthetic.csv",
+    "calendar": "examples/reuse_sessions.csv",
+    "registry": "configs/registry.json",
+    "formulas": [
+      "a12",
+      "a33",
+      "a101",
+      "a6",
+      "a2",
+      "a3",
+      "a4",
+      "a9"
+    ],
+    "era_split": "2020-03-26",
+    "minimum_securities": 6,
+    "minimum_era_dates": 30,
+    "bootstrap": {
+      "block": 20,
+      "reps": 2000,
+      "seed": 20261117
+    },
+    "horizons": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "delays": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "cost_bps": [
+      0,
+      10
+    ],
+    "borrow_rates": [
+      0
+    ],
+    "evaluation_start": "2020-02-03",
+    "evaluation_end": "2020-06-15"
+  },
+  "code_sha256": "7e52dd5bbc9633fe1138dbf84b259a6370b8485f1c533d314f8e40190c66316b",
+  "input_hashes": {
+    "data": "277b4c5efd303d42ead0f5432a52339d0b709544500d56a7e730b2b1c5f77d4a",
+    "calendar": "774508c25629915ed6e9c01be915e09d102c9ac98e7fb1daa967a2055ebb7686",
+    "config": "262f7aef3e5b3a591fc99fa1697d1a8a1eed139b370ddbfeae7ec13f8b824f61",
+    "registry": "54f704a05b333b865497e5e2056ca92e04329273d12e19626477e0a78e9097c0"
+  },
+  "executed_steps": [
+    {
+      "phase": "run",
+      "args": [
+        "-m",
+        "alpha_workflow.run",
+        "run",
+        "--config",
+        "configs/reuse.json",
+        "--out",
+        "runs/af36-fresh",
+        "--query",
+        "af36",
+        "--start",
+        "2020-02-03",
+        "--end",
+        "2020-06-15"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "verify",
+      "args": [
+        "-m",
+        "alpha_workflow.run",
+        "verify",
+        "runs/af36-fresh"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "known_answers",
+      "args": [
+        "scripts/check_known_answers.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "independent_check": {
+    "status": "PASS",
+    "method": "independent scalar AST interpreter + standard-library ranks and Pearson; same normalized expression and validated adapter",
+    "tolerances": {
+      "atol": 1e-10,
+      "rtol": 1e-08
+    },
+    "checks": [
+      {
+        "formula": "a12",
+        "finite_cells": 2856,
+        "max_absolute_error": 0.0,
+        "example": {
+          "date": "2020-06-17",
+          "id": "S23",
+          "reference": -0.06899632794360855,
+          "computed": -0.06899632794360855
+        },
+        "formula_pass": true,
+        "daily_rank_ic_pass": true
+      },
+      {
+        "formula": "a33",
+        "finite_cells": 2880,
+        "max_absolute_error": 0.0,
+        "example": {
+          "date": "2020-06-17",
+          "id": "S23",
+          "reference": 0.08333333333333333,
+          "computed": 0.08333333333333333
+        },
+        "formula_pass": true,
+        "daily_rank_ic_pass": true
+      },
+      {
+        "formula": "a101",
+        "finite_cells": 2880,
+        "max_absolute_error": 0.0,
+        "example": {
+          "date": "2020-06-17",
+          "id": "S23",
+          "reference": 0.3396250421557119,
+          "computed": 0.3396250421557119
+        },
+        "formula_pass": true,
+        "daily_rank_ic_pass": true
+      },
+      {
+        "formula": "a6",
+        "finite_cells": 2664,
+        "max_absolute_error": 3.3306690738754696e-16,
+        "example": {
+          "date": "2020-06-17",
+          "id": "S23",
+          "reference": 0.5184421620957368,
+          "computed": 0.5184421620957367
+        },
+        "formula_pass": true,
+        "daily_rank_ic_pass": true
+      },
+      {
+        "formula": "a2",
+        "finite_cells": 2712,
+        "max_absolute_error": 3.3306690738754696e-16,
+        "example": {
+          "date": "2020-06-17",
+          "id": "S23",
+          "reference": -0.28449863570558553,
+          "computed": -0.28449863570558553
+        },
+        "formula_pass": true,
+        "daily_rank_ic_pass": true
+      },
+      {
+        "formula": "a3",
+        "finite_cells": 1917,
+        "max_absolute_error": 4.440892098500626e-16,
+        "example": {
+          "date": "2020-06-17",
+          "id": "S23",
+          "reference": 0.1346301159669267,
+          "computed": 0.13463011596692673
+        },
+        "formula_pass": true,
+        "daily_rank_ic_pass": true
+      },
+      {
+        "formula": "a4",
+        "finite_cells": 2688,
+        "max_absolute_error": 0.0,
+        "example": {
+          "date": "2020-06-17",
+          "id": "S23",
+          "reference": -8.0,
+          "computed": -8.0
+        },
+        "formula_pass": true,
+        "daily_rank_ic_pass": true
+      },
+      {
+        "formula": "a9",
+        "finite_cells": 2760,
+        "max_absolute_error": 0.0,
+        "example": {
+          "date": "2020-06-17",
+          "id": "S23",
+          "reference": 0.06899632794360855,
+          "computed": 0.06899632794360855
+        },
+        "formula_pass": true,
+        "daily_rank_ic_pass": true
+      },
+      {
+        "formula": "af36",
+        "finite_cells": 2664,
+        "max_absolute_error": 1.1641532182693481e-10,
+        "example": {
+          "date": "2020-06-17",
+          "id": "S23",
+          "reference": -111956.99027015045,
+          "computed": -111956.99027015043
+        },
+        "formula_pass": true,
+        "daily_rank_ic_pass": true
+      }
+    ],
+    "limits": "Adapter and ledger separately tested on known-answer cases; scalar formula checker is not an independent data vendor."
+  },
+  "record_scope": "Compact record of the earlier actual WorkSwarm execution. The shell steps use portable relative output paths."
+}

@@ -1,0 +1,44 @@
+{
+  "mode": "synthetic",
+  "data": "examples/reuse_synthetic.csv",
+  "calendar": "examples/reuse_sessions.csv",
+  "registry": "configs/registry.json",
+  "formulas": [
+    "a12",
+    "a33",
+    "a101",
+    "a6",
+    "a2",
+    "a3",
+    "a4",
+    "a9"
+  ],
+  "era_split": "2020-03-26",
+  "minimum_securities": 6,
+  "minimum_era_dates": 30,
+  "bootstrap": {
+    "block": 20,
+    "reps": 2000,
+    "seed": 20261117
+  },
+  "horizons": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "delays": [
+    1,
+    2,
+    5,
+    10
+  ],
+  "cost_bps": [
+    0,
+    10
+  ],
+  "borrow_rates": [
+    0
+  ]
+}

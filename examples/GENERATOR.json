@@ -1,0 +1,10 @@
+{
+  "design": "First 120 toy business-day sessions of the original 640-session generated panel.",
+  "seed": 4317,
+  "generator": "NumPy default_rng",
+  "distributed_sessions": 120,
+  "distributed_securities": 24,
+  "status": "Synthetic observations for fictional securities on a toy calendar.",
+  "generation": "Draw independent standard-normal arrays a, b and noise of shape (640, 24) in that order. Start open prices at equally spaced levels from 40 to 90. Open[t+2]/Open[t+1]-1 = 0.008*a[t] + regime*b[t] + 0.0015*noise[t]. The regime is 0.008 on the distributed prefix; it falls to 0.0002 halfway through the full panel. Close[t] = Open[t]*(1+0.004*b[t]); Volume[t] = 1000000*exp(0.25*a[t]). The high is 1.006 times max(open,close); low is 0.994 times min(open,close).",
+  "events": "Eligibility 1, split factor 1, cash distribution 0 for every row."
+}
