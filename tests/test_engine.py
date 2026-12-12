@@ -232,3 +232,37 @@ def test_statistics_known_cases():
     assert a['mean']==a['low']==a['high']==.5
     assert a['p']==.01
     assert weights(pd.Series([1,1,1])).eq(0).all()
+
+
+def test_fractional_shares_preserve_notional_and_missing_exit_policy(panel):
+    model, *_ = panel
+    prices = model.raw['open']
+    prices[:] = 1e16
+    prices.iloc[2:, 1] = 1.2e16
+    scores = prices * np.nan
+    scores.iloc[0] = [0, 1, np.nan, np.nan]
+    daily, trades = ledger(model, scores)
+    # Half the capital is long a security gaining 20%, with an unchanged short.
+    assert daily.iloc[-1].nav == pytest.approx(1.10)
+    assert len(trades) == 4
+    prices.iloc[2, 1] = np.nan
+    with pytest.raises(ValueError, match='Missing held-position exit'):
+        ledger(model, scores)
+
+
+def test_liquidation_cannot_report_zero_nav_as_success(panel):
+    model, *_ = panel
+    prices = model.raw['open']
+    prices[:] = 100
+    scores = prices * np.nan
+    scores.iloc[-3] = [0, 1, np.nan, np.nan]
+    # At a flat price, entry and liquidation each cost half the initial NAV.
+    with pytest.raises(ValueError, match='after trade'):
+        ledger(model, scores, bps=5000)
+
+
+@pytest.mark.parametrize('fee,borrow', [(np.nan, 0), (0, np.inf)])
+def test_nonfinite_scenario_cost_is_refused(panel, fee, borrow):
+    model, *_ = panel
+    with pytest.raises(ValueError, match='finite'):
+        ledger(model, model.raw['open'], fee, borrow)

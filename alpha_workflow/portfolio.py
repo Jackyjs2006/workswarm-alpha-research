@@ -12,6 +12,8 @@ def weights(score):
 
 
 def ledger(panel, scores, bps=0, borrow=0):
+    if not np.isfinite(bps) or not np.isfinite(borrow):
+        raise ValueError('Scenario costs must be finite')
     if bps<0 or borrow<0:
         raise ValueError('Negative scenario costs unsupported')
     op=panel.raw['open']; shares=np.zeros(op.shape[1]);cash=1.0;previous=1.0
@@ -23,7 +25,8 @@ def ledger(panel, scores, bps=0, borrow=0):
     all_weights=q.div(q.abs().sum(axis=1).replace(0,np.nan),axis=0).fillna(0).to_numpy()
     rows=[]; trades=[]
     for k in range(1,len(op)):
-        p=opens[k];held=np.abs(shares)>1e-14
+        p = opens[k]
+        held = shares != 0
         if held.any() and ((~np.isfinite(p[held])).any() or (~np.isfinite(splits[k][held])).any()):
             raise ValueError(f'Missing held-position exit at {op.index[k].date()}; terminal outcome required')
         if k>1:
@@ -40,9 +43,10 @@ def ledger(panel, scores, bps=0, borrow=0):
         borrow_cost=short_notional*borrow*days/365 if k>1 else 0.0
         cash-=borrow_cost
         nav=float(cash+pv.sum())
-        if nav<=0: raise ValueError('Portfolio NAV <= 0')
+        if not np.isfinite(nav) or nav <= 0:
+            raise ValueError(f'Portfolio NAV must be finite and positive before trade on {op.index[k].date()}')
         w=all_weights[k-1] if k<len(op)-1 else np.zeros(op.shape[1])
-        active=(np.abs(w)>1e-14)|held
+        active=(w != 0)|held
         if (~np.isfinite(p[active])).any():
             raise ValueError(f'Blocked next-open fill at {op.index[k].date()}')
         target=np.divide(nav*w,p,out=np.zeros_like(w),where=np.isfinite(p)&(p>0))
@@ -50,8 +54,10 @@ def ledger(panel, scores, bps=0, borrow=0):
         fee=float(np.abs(notional).sum()*bps/10000)
         cash-=float(notional.sum())+fee;shares=target
         after=float(cash+np.sum(shares*np.nan_to_num(p)))
+        if not np.isfinite(after) or after <= 0:
+            raise ValueError(f'Portfolio NAV must be finite and positive after trade on {op.index[k].date()}')
         short_notional=float(np.abs(np.minimum(shares*np.nan_to_num(p),0)).sum())
-        for j in np.where(np.abs(delta)>1e-14)[0]:
+        for j in np.flatnonzero(delta != 0):
             trades.append({'date':op.index[k].date().isoformat(),'id':op.columns[j], 'delta_shares':delta[j], 'price':p[j], 'notional':notional[j], 'fee':abs(notional[j])*bps/10000})
         rows.append({'date':op.index[k], 'signal_date':op.index[k-1], 'pretrade_nav':nav,'cash':cash,
                      'nav':after,'return':after/previous-1,'traded_fraction':fraction,'fee':fee,
