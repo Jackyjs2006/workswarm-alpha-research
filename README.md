@@ -37,13 +37,13 @@ Use the same panel to query Alpha101 #12 in a separate folder.
 
 The [formula registry](configs/registry.json) records published expressions and the project’s normalization. A custom expression can use the supported grammar with a source attribution. To bring a compatible panel, copy the config and point its `data` and `calendar` paths to your CSVs. The panel requires `date,id,open,high,low,close,volume,eligible,split,dividend`. The calendar requires an ordered `date` column. Choose dates within its coverage and supply trailing observations for formula warm-up. See the [data and timing contract](docs/INPUT_CONTRACT.md) for units, missing observations and corporate actions.
 
-Scores computed at close t first enter at the next open. A one-session label exits at open t+2. Longer horizons change the forecast target. The end date bounds both label exits and portfolio liquidation.
+Scores computed at close t first enter at the next open. A one-session label exits at open t+2. Longer horizons change the forecast target. The portfolio ledger begins at the first open after the first in-window signal session and liquidates by the end date. Earlier sessions supply formula warm-up only. Portfolio return, volatility and Sharpe summaries use the in-window ledger rows.
 
 ## Run through WorkSwarm
 
 Use an extracted folder the WorkSwarm host can read and write. Open a fresh chat and give it the repository path, Python 3.12 environment, the exact `run` and `verify` commands above, and an unused output folder. Ask it to execute both with its shell tool, report the actual exit codes, and show `summary.csv`, `RUN_COMPLETE.json` and one expected versus computed value in `independent_check.json`.
 
-The [recorded fresh WorkSwarm run](docs/workswarm-af36-execution.json) used the same calculation code, config and synthetic data in WorkSwarm 0.2.6. It was a self-reproduction by the same researcher.
+The [recorded fresh WorkSwarm run](docs/workswarm-af36-execution.json) was executed in WorkSwarm 0.2.6 at the [course submission version](https://github.com/Jackyjs2006/workswarm-alpha-research/tree/course-submission). Its code and input hashes identify that version. It was a self-reproduction by the same researcher.
 
 ## Checks and scope
 

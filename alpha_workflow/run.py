@@ -103,9 +103,9 @@ def run(config_path,out_path,query=None,expression=None,source=None,start=None,e
         mask = (index>=start_date) & (exit_dates.shift(-(horizon+delay))<=end_date)
         return forward_returns(panel,horizon,delay).where(mask,axis=0)
     ledger_panel = Panel(
-        raw={'open':panel.raw['open'].loc[:end_date]}, fields={},
-        eligible=panel.eligible.loc[:end_date], splits=panel.splits.loc[:end_date],
-        dividends=panel.dividends.loc[:end_date], audit={},
+        raw={'open':panel.raw['open'].loc[start_date:end_date]}, fields={},
+        eligible=panel.eligible.loc[start_date:end_date], splits=panel.splits.loc[start_date:end_date],
+        dividends=panel.dividends.loc[start_date:end_date], audit={},
     )
     out.mkdir(parents=True,exist_ok=True)
     (out/'inputs.csv').write_bytes(Path(cfg['data']).read_bytes())
@@ -118,7 +118,6 @@ def run(config_path,out_path,query=None,expression=None,source=None,start=None,e
     target=evaluated_target()
     profiles=[];summary=[];ic_all={};native_all={};contrasts={};uncertainty_rows=[];portfolio_summary=[]
     split=pd.Timestamp(cfg['era_split']);min_era=cfg.get('minimum_era_dates',252)
-    eval_mask=(target.index>=start_date) & (target.index<=end_date)
     # Re-save the actual evaluated targets, including the predeclared start mask.
     target.to_csv(out/'target_h1.csv',index_label='date')
     for f in formulas:
@@ -155,7 +154,7 @@ def run(config_path,out_path,query=None,expression=None,source=None,start=None,e
             ic=ic_series(score,ret,cfg['minimum_securities'])
             profiles.append({'formula':k,'horizon':h,'entry_delay':d,'mean_rank_ic':ic.rank_ic.mean(),'valid_dates':int(ic.rank_ic.notna().sum())})
         # Portfolios start only at the approved evaluation start. Warm-up remains historical.
-        trading_score=score.where(eval_mask[:,None].repeat(score.shape[1],axis=1)).loc[:end_date]
+        trading_score=score.loc[start_date:end_date]
         for bps in cfg['cost_bps']:
             for borrow in cfg.get('borrow_rates',[0]):
                 name=f'{k}_cost{bps}_borrow{borrow:g}'
