@@ -1,10 +1,39 @@
 # WorkSwarm Alpha Research
 
-A reproducible workflow for students and researchers testing a published equity signal on a documented daily price panel. Choose a formula and an evaluation window to get stock scores, next-open return labels, predictive comparisons, cost scenarios and an independent calculation check.
+**Tsz Him Siu · Skill 1.0.0 · MIT**
+[Download the Skill ZIP](https://raw.githubusercontent.com/Jackyjs2006/workswarm-alpha-research/main/dist/workswarm-alpha-research.zip) · [Source](https://github.com/Jackyjs2006/workswarm-alpha-research) · [WorkSwarm](https://github.com/openJiuwen-ai/jiuwenswarm)
 
-Use it from a shell or ask [openJiuwen / JiuwenSwarm (WorkSwarm)](https://github.com/openJiuwen-ai/jiuwenswarm) to execute the commands. This is a standalone example built for use with WorkSwarm.
+Give this independent community Skill a published stock-ranking formula and dates. It returns a report, daily rankings, simulated trades and a separate arithmetic check. Students can try AlphaForge #36 on 24 fictional stocks without buying data. A correct calculation on invented prices cannot establish an edge in real markets.
 
-## Quickstart
+## Try it in WorkSwarm
+
+1. Download the ZIP and unzip it. In Terminal, change into the folder containing `SKILL.md`. On macOS with Python 3.12, run this setup once. It creates a dedicated environment outside the Skill. Use a fresh environment if this location is already in use.
+
+   ```sh
+   python3.12 -m venv "$HOME/.local/share/workswarm-alpha-research/venv"
+   "$HOME/.local/share/workswarm-alpha-research/venv/bin/python" -m pip install -r requirements.txt
+   ```
+
+2. Open WorkSwarm with a working chat model and local shell access. In **Skills → My Skills → Create → Upload Skill**, select the original ZIP and click **Import**. Check that **workswarm-alpha-research** is enabled under **My Skills**. The Skill is free. Your model provider may charge for chat. Only use the fictional sample for this demo.
+3. Open **New task** and paste this question. No attachment is needed.
+
+> Using the sample data, test AlphaForge #36 from February 3 to June 15, 2020. How did you check the results?
+
+**Expected answer based on the Python calculation** (wording varies)
+
+> The mean one-session rank IC was about +0.0114 across 94 valid dates. Each day I compared the stock order predicted by the formula with the order of subsequent returns. The average agreement was close to zero. A separate calculation checked 2,664 finite scores across the full synthetic panel and recalculated the daily correlations using the saved returns. These checks confirm arithmetic on fictional prices. Real-world predictive value remains unknown.
+
+Each run creates a new folder under `~/workswarm-alpha-runs/`. Open `REPORT.md` for results and `independent_check.json` for evidence. The sample has 120 sessions. A ten-session covariance first exists on day ten, leaving 111 scores per stock. Only dates with both entry and exit in range count toward the 94 correlations.
+
+**Offline alternative** after setup, from the extracted folder
+
+```sh
+"$HOME/.local/share/workswarm-alpha-research/venv/bin/python" -B scripts/sample.py af36 2020-02-03 2020-06-15
+```
+
+The command runs the analysis and then invokes `verify` separately. Read the final JSON for the output path. If a file is missing, extract the whole ZIP again. A valid window with no usable scores returns `NO_MATCHES` and zero dates. A failed calculation or skipped check provides no verified result. The independent checker shares the input adapter and formula definition with the engine. Keep private data local and review your model provider’s policies before sharing output.
+
+## Direct command-line quickstart
 
 Use Python 3.12. From the repository root, install the pinned numerical dependencies. The analysis and checks run offline after installation.
 

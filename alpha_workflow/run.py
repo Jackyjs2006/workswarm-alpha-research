@@ -210,7 +210,7 @@ def run(config_path,out_path,query=None,expression=None,source=None,start=None,e
      '## Source intake']
     for f in formulas:
         report.extend([f"- {f['key']}: `{f['normalized_expression']}`; {f['source_url']}; {f.get('source_location','')}"])
-    report.extend(['','## Independent checks','PASS: independent_check.json; scalar formula and daily rank-IC checks. Known-answer timing, events and ledger checks live in tests/.',
+    report.extend(['','## Independent checks','PASS: independent_check.json; scalar formula and daily rank-IC checks. Known-answer checks are in scripts/check_known_answers.py.',
      '','## Limits','No universal half-life, causal effect, live investability or longevity ranking is inferred. Bootstrap assumes locally representative time blocks and may miss regime uncertainty. Costs are scenarios; financing rate is zero and borrow availability, impact and capacity are unmodeled. No data-provider entitlement is certified. AlphaForge #36 is a fixed +1 standalone transfer of a dynamic-combination component.',
      '','## Files','See manifest.json for frozen code/input/config hashes; portfolio_summary.csv for all cost scenarios; horizon_and_lag.csv for exploratory horizons/delays; comparisons.csv for matched paired differences; era_contrasts.json for purged eras.'])
     (out/'REPORT.md').write_text('\n'.join(report)+'\n')
